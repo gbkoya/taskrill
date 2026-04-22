@@ -1,47 +1,26 @@
+// components/ui/FeatureCard.tsx
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { FadeUp } from "./FadeUp";
 
-const BRAND_BLUE = "#0C84FD";
+interface FeatureCardProps {
+  icon: string;
+  title: string;
+  desc: string;
+  delay?: number;
+}
 
-export function FeatureCard({ 
-  icon, 
-  title, 
-  desc, 
-  delay 
-}: { 
-  icon: string; 
-  title: string; 
-  desc: string; 
-  delay: number;
-}) {
-  const [hovered, setHovered] = useState(false);
+export function FeatureCard({ icon, title, desc, delay = 0 }: FeatureCardProps) {
   return (
     <FadeUp delay={delay}>
       <motion.div
-        className="relative rounded-2xl p-6 cursor-default overflow-hidden"
-        style={{ background: "rgba(12,132,253,0.06)", border: "1px solid rgba(12,132,253,0.15)" }}
-        onHoverStart={() => setHovered(true)}
-        onHoverEnd={() => setHovered(false)}
-        whileHover={{ scale: 1.03, borderColor: BRAND_BLUE }}
-        transition={{ duration: 0.3 }}
+        className="p-6 rounded-2xl h-full bg-white dark:bg-[#0A1220] border border-gray-200 dark:border-[#1A2A44] hover:border-[#0C84FD]/30 dark:hover:border-[#0C84FD]/50 transition-all duration-300"
+        whileHover={{ y: -4 }}
       >
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: `radial-gradient(circle at 50% 0%, rgba(12,132,253,0.12) 0%, transparent 70%)` }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            />
-          )}
-        </AnimatePresence>
         <div className="text-4xl mb-4">{icon}</div>
-        <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
-        <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
+        <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{title}</h3>
+        <p className="text-gray-600 dark:text-slate-400 text-sm leading-relaxed">{desc}</p>
       </motion.div>
     </FadeUp>
   );

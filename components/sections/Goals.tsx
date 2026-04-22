@@ -21,7 +21,7 @@ export function Goals() {
             <div className="max-w-3xl mx-auto">
                 <FadeUp className="text-center mb-16">
                     <span className="text-xs font-bold tracking-[0.2em] uppercase" style={{ color: BRAND_BLUE }}>Our Goals</span>
-                    <h2 className="font-display text-4xl md:text-5xl font-black mt-4">
+                    <h2 className="font-display text-4xl md:text-5xl font-black mt-4 text-gray-900 dark:text-white">
                         Where We&apos;re <span style={{ color: BRAND_YELLOW }}>Headed</span>
                     </h2>
                 </FadeUp>
@@ -30,8 +30,15 @@ export function Goals() {
                         <FadeUp key={i} delay={i * 0.07}>
                             <motion.div
                                 className="flex items-start gap-4 p-5 rounded-2xl group cursor-default"
-                                style={{ background: "rgba(12,132,253,0.04)", border: "1px solid rgba(12,132,253,0.1)" }}
-                                whileHover={{ x: 6, borderColor: BRAND_BLUE, background: "rgba(12,132,253,0.09)" }}
+                                style={{
+                                    background: "rgba(12,132,253,0.04)",
+                                    border: "1px solid rgba(12,132,253,0.1)"
+                                }}
+                                whileHover={{
+                                    x: 6,
+                                    borderColor: BRAND_BLUE,
+                                    background: "rgba(12,132,253,0.09)"
+                                }}
                                 transition={{ duration: 0.2 }}
                             >
                                 <motion.div
@@ -42,7 +49,9 @@ export function Goals() {
                                 >
                                     {i + 1}
                                 </motion.div>
-                                <p className="text-slate-300 leading-relaxed group-hover:text-white transition-colors">{goal}</p>
+                                <p className="text-gray-700 dark:text-slate-300 leading-relaxed group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                                    {goal}
+                                </p>
                             </motion.div>
                         </FadeUp>
                     ))}

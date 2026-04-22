@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ── Tailwind v4: use .dark class for dark: variant (not prefers-color-scheme) ── */
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-background: #050A14;
   --color-foreground: #ededed;
@@ -11,30 +14,75 @@
   .glow-text-blue {
     text-shadow: 0 0 40px #0C84FD;
   }
-  
+
   .glow-text-yellow {
     text-shadow: 0 0 40px #FED403;
   }
-  
+
   .yellow-glow {
     box-shadow: 0 0 30px rgba(254, 212, 3, 0.4);
   }
-  
+
   .blue-glow {
     box-shadow: 0 0 40px rgba(12, 132, 253, 0.35);
   }
-  
+
   .bg-gradient-radial {
     background-image: radial-gradient(ellipse at center, var(--tw-gradient-stops));
   }
 }
 
+/* Light mode variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --muted: #6b7280;
+  --muted-foreground: #4b5563;
+}
+
+/* Dark mode variables */
+.dark {
+  --background: #050A14;
+  --foreground: #ededed;
+  --card-bg: #0A1220;
+  --card-border: #1A2A44;
+  --muted: #475569;
+  --muted-foreground: #94a3b8;
+}
+
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--background);
+  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 @utility bg-grid-pattern {
-  background-image: repeating-linear-gradient(transparent, transparent 59px, rgba(12,132,253,0.04) 59px, rgba(12,132,253,0.04) 60px), repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(12,132,253,0.04) 59px, rgba(12,132,253,0.04) 60px);
+  background-image:
+    repeating-linear-gradient(transparent, transparent 59px, rgba(12,132,253,0.04) 59px, rgba(12,132,253,0.04) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(12,132,253,0.04) 59px, rgba(12,132,253,0.04) 60px);
+}
+
+/* Theme transition — color properties only, never transforms/opacity */
+.theme-ready,
+.theme-ready *,
+.theme-ready *::before,
+.theme-ready *::after {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-duration: 200ms !important;
+}
+
+/* Preserve framer-motion transitions */
+.theme-ready [data-framer-component-type],
+.theme-ready [style*="transform"],
+.theme-ready [style*="opacity"],
+.theme-ready .motion-div {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+}
+
+html,
+html.theme-ready {
+  transition: none !important;
 }

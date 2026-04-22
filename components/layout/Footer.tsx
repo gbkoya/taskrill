@@ -1,22 +1,59 @@
+// components/layout/Footer.tsx
 import Image from "next/image";
+import { TbBrandX, TbBrandInstagram, TbBrandLinkedin } from "react-icons/tb";
+
+const BRAND_BLUE = "#0C84FD";
+
+const socials = [
+    { icon: TbBrandX, href: "#", label: "X / Twitter" },
+    { icon: TbBrandInstagram, href: "#", label: "Instagram" },
+    { icon: TbBrandLinkedin, href: "#", label: "LinkedIn" },
+];
+
+const links = ["Privacy", "Terms", "Contact"];
 
 export function Footer() {
     return (
-        <footer className="py-8 px-6 md:px-16 border-t border-white/5">
-            <div className="mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <footer className="bg-white dark:bg-[#050A14] border-t border-gray-100 dark:border-white/5 transition-colors duration-300">
+            <div className="mx-auto px-6 md:px-16 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                {/* Logo */}
                 <Image
-                                src="/images/taskrill_logo.png"
-                                alt="Taskrill"
-                                width={80}
-                                height={20}
-                                className="font-display font-bold tracking-tight"
-                                priority
-                            />
-                <p className="text-slate-600 text-sm">© {new Date().getFullYear()} Taskrill. All rights reserved.</p>
-                <div className="flex gap-6 text-sm text-slate-600">
-                    <a href="#" className="hover:text-white transition-colors">Privacy</a>
-                    <a href="#" className="hover:text-white transition-colors">Terms</a>
-                    <a href="#" className="hover:text-white transition-colors">Contact</a>
+                    src="/images/taskrill_logo.png"
+                    alt="Taskrill"
+                    width={90}
+                    height={22}
+                    priority
+                />
+
+                {/* Center: copyright + links */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-gray-400 dark:text-slate-600 transition-colors duration-300">
+                    <span>© {new Date().getFullYear()} Taskrill. All rights reserved.</span>
+                    <span className="hidden sm:inline text-gray-200 dark:text-white/10">·</span>
+                    <div className="flex gap-5">
+                        {links.map((l) => (
+                            <a
+                                key={l}
+                                href="#"
+                                className="hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+                            >
+                                {l}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Social icons */}
+                <div className="flex items-center gap-3">
+                    {socials.map(({ icon: Icon, href, label }) => (
+                        <a
+                            key={label}
+                            href={href}
+                            aria-label={label}
+                            className="w-9 h-9 rounded-xl flex items-center justify-center text-gray-400 dark:text-slate-500 border border-gray-100 dark:border-white/8 hover:border-gray-300 dark:hover:border-white/20 hover:text-gray-900 dark:hover:text-white bg-white dark:bg-white/[0.03] transition-all duration-200 hover:scale-110"
+                        >
+                            <Icon className="w-4 h-4" />
+                        </a>
+                    ))}
                 </div>
             </div>
         </footer>
