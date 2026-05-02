@@ -15,11 +15,11 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen overflow-x-hidden font-sans bg-[var(--background)] text-[var(--foreground)]">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--background)] text-[var(--foreground)]" style={{ fontFamily: 'var(--font-sf-pro-text)' }}>
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
-        
-        .font-display { font-family: 'Syne', sans-serif; }
+        .font-display { 
+          font-family: var(--font-montserrat) !important; 
+        }
         
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: var(--card-bg); }

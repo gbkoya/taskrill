@@ -184,12 +184,11 @@ export function Hero() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                         >
                             <motion.span
-                                className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full flex-shrink-0"
-                                style={{ background: BRAND_YELLOW }}
+                                className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full flex-shrink-0 bg-[#D61919]"
                                 animate={{ scale: [1, 1.5, 1] }}
                                 transition={{ duration: 1.5, repeat: Infinity }}
                             />
-                            <span className="whitespace-nowrap">Now in Beta — Join the Waitlist</span>
+                            <span className="whitespace-nowrap">Now in Beta — Join Waitlist</span>
                         </motion.div>
 
                         {/* Headline */}
@@ -199,18 +198,21 @@ export function Hero() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         >
-                            <span className="block sm:inline">Market Research</span>
+                            <span className="block sm:inline dark:text-white text-[#0C84FD]">Market Research</span>
                             <br className="hidden sm:block" />
                             <span className="block sm:hidden mb-2"> </span>
                             <span className="relative inline-block">
-                                <span style={{ color: BRAND_BLUE }}>Re</span>imagined
-                                <motion.div
-                                    className="absolute -bottom-1 sm:-bottom-2 left-0 h-0.5 sm:h-1 rounded-full"
-                                    style={{ background: `linear-gradient(90deg, ${BRAND_BLUE}, ${BRAND_YELLOW})` }}
-                                    initial={{ width: 0 }}
-                                    animate={{ width: "100%" }}
-                                    transition={{ duration: 0.8, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                                />
+                                <span
+                                    style={{
+                                        background: "linear-gradient(135deg, #052647 0%, #9136E9 100%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        backgroundClip: "text",
+                                        color: "transparent"
+                                    }}
+                                >
+                                    Reimagined
+                                </span>
                             </span>
                         </motion.h1>
 
@@ -232,14 +234,23 @@ export function Hero() {
                             transition={{ duration: 0.7, delay: 0.8 }}
                         >
                             <MagneticButton
-                                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-bold text-black yellow-glow transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                                style={{ background: BRAND_YELLOW }}
+                                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-bold text-white blue-glow transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                                style={{ background: BRAND_BLUE }}
                             >
-                                Join Waitlist 🎮
+                                <span className="inline-flex items-center gap-2">
+                                    Join Waitlist
+                                    <Image
+                                        src="/images/google.png"
+                                        alt="Google"
+                                        width={20}
+                                        height={20}
+                                        className="w-5 h-5"
+                                    />
+                                </span>
                             </MagneticButton>
 
                             <MagneticButton
-                                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-gray-700 dark:text-white border border-gray-200 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/30"
+                                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-sm sm:text-base font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-gray-700 dark:text-white border border-gray-200 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/30"
                             >
                                 For Businesses →
                             </MagneticButton>

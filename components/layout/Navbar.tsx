@@ -52,10 +52,10 @@ export function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                 <ThemeToggle />
 
                 <MagneticButton
-                    className="hidden md:block px-5 py-2 rounded-full text-sm font-semibold text-white blue-glow transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
+                    className="hidden md:block px-6 py-2 rounded-lg text-sm text-white blue-glow transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
                     style={{ background: BRAND_BLUE }}
                 >
-                    Join Waitlist
+                    Get Early Access
                 </MagneticButton>
 
                 {/* Mobile hamburger */}

@@ -26,7 +26,7 @@ export function MissionVision() {
                         <span className="w-4 h-px inline-block" style={{ background: BRAND_BLUE }} />
                     </span>
                     <h2 className="font-display text-4xl md:text-5xl font-black text-gray-950 dark:text-white transition-colors duration-300">
-                        Why We <span style={{ color: BRAND_YELLOW }}>Exist</span>
+                        <span style={{ color: BRAND_BLUE }}> Why We Exist</span>
                     </h2>
                 </FadeUp>
 

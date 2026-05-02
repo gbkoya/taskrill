@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { MagneticButton } from "../ui/MagneticButton";
 import { FadeUp } from "../ui/FadeUp";
 import { TbDeviceMobile, TbBuildingStore } from "react-icons/tb";
+import Image from "next/image";
 
 const BRAND_BLUE = "#0C84FD";
 const BRAND_YELLOW = "#FED403";
@@ -57,9 +58,28 @@ export function CTA() {
                     </div>
 
                     <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-black mb-6 text-gray-950 dark:text-white leading-[1.05] transition-colors duration-300">
-                        Ready to Play
+                        <span className="inline-flex items-center gap-4">
+                            <Image
+                                src="/images/bots.png"
+                                alt="Bot"
+                                width={64}
+                                height={64}
+                                className="w-12 h-12 md:w-20 md:h-20"
+                            />
+                            <span style={{ color: BRAND_BLUE }}>Ready to</span>
+                        </span>
                         <br />
-                        <span style={{ color: BRAND_YELLOW }}>&amp; Earn?</span>
+                        <span
+                            style={{
+                                background: "linear-gradient(135deg, #052647 0%, #9136E9 100%)",
+                                WebkitBackgroundClip: "text",
+                                WebkitTextFillColor: "transparent",
+                                backgroundClip: "text",
+                                color: "transparent"
+                            }}
+                        >
+                            Play & Earn?
+                        </span>
                     </h2>
 
                     <p className="text-gray-500 dark:text-slate-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed transition-colors duration-300">
@@ -68,19 +88,29 @@ export function CTA() {
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <MagneticButton
-                            className="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full text-base font-bold text-black yellow-glow transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
-                            style={{ background: BRAND_YELLOW }}
+                            className="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-lg text-base font-bold text-white blue-glow transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                            style={{ background: BRAND_BLUE }}
                         >
-                            <TbDeviceMobile className="w-5 h-5" />
-                            Join Waitlist
+                            <span className="inline-flex items-center gap-2">
+                                Join Waitlist
+                                <Image
+                                    src="/images/google.png"
+                                    alt="Google"
+                                    width={20}
+                                    height={20}
+                                    className="w-5 h-5"
+                                />
+                            </span>
                         </MagneticButton>
 
                         <MagneticButton
-                            className="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full text-base font-semibold border bg-transparent transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] text-[#0C84FD] hover:bg-[#0C84FD]/5"
-                            style={{ borderColor: BRAND_BLUE }}
+                            className="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-lg text-base font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                            style={{
+                                background: "transparent",
+                                border: `1px solid `
+                            }}
                         >
-                            <TbBuildingStore className="w-5 h-5" />
-                            Partner with Us
+                            Partner with Us →
                         </MagneticButton>
                     </div>
 
